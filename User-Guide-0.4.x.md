@@ -37,4 +37,17 @@
 ```
 > 注意：不要直接使用本例中定义的dontUseThisDataSourceDirectly_1和dontUseThisDataSourceDirectly_2这两个数据源，而应该使用dataSource数据源。   
 
-// TODO
+## 三、ByteJTA对dubbo集群的支持
+ByteJTA计划对负载均衡的支持粒度，可分为两种：a、按事务进行负载均衡；b、按请求进行负载均衡。    
+
+###### 7.1、按事务进行负载均衡
+在某个事务T内，consumer端应用app1首次向provider端应用app2（集群环境）发起请求时，ByteJTA使用random负载均衡策略将其随机分发到一个app2实例（如inst2）；后续app1在该事务T内再次向app2发起请求时，将始终落在inst2（即首次请求的处理实例）上。    
+
+> 注意    
+> 1）ByteJTA 0.4.x版本默认支持“按事务进行负载均衡”的特性。    
+
+###### 7.2、按请求进行负载均衡
+consumer端应用app1向provider端应用app2（集群环境）发起请求时，ByteJTA始终按用户指定的负载均衡策略将请求分发到一个app2实例。    
+
+> 注意    
+> 1）ByteJTA 0.4.x版本暂不提供“按请求进行负载均衡”的特性，如果您希望使用该特性，请联系bytefox@126.com。    
