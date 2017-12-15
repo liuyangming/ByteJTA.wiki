@@ -91,8 +91,7 @@
 		<property name="xaDataSource" ref="dontUseThisDataSourceDirectly_1" />
 	</bean>
 	<bean id="dataSource" class="org.apache.commons.dbcp.managed.BasicManagedDataSource">
-	    <!-- 0.4.0-beta4及之前为bytejtaTransactionManager，0.4.0-beta5之后为transactionManager -->
-		<property name="transactionManager" ref="bytejtaTransactionManager" />
+		<property name="transactionManager" ref="transactionManager" />
 		<property name="xaDataSourceInstance" ref="dontUseThisDataSourceDirectly_2" />
 		<!-- ...... -->
 	</bean>
