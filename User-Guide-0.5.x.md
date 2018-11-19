@@ -1,6 +1,6 @@
 ## 一、使用约束
 #### 1.1、共同约束
-1. JDK版本：7.0及以上版本；
+1. JDK版本：8.0及以上版本；
 
 #### 1.2、使用Spring Cloud的约束
 1. 禁止对Feign/Ribbon/RestTemplate等HTTP请求自行进行封装，但允许拦截；
@@ -30,18 +30,18 @@
     
 #### 2.2、配置数据源
 ```java
-	@Bean("primaryXADataSource")
-	@ConfigurationProperties(prefix = "spring.datasource.primary")
-	public XADataSource mysqlXA2() {
-		return DataSourceSpiBuilder.create().build();
-	}
+@Bean("primaryXADataSource")
+@ConfigurationProperties(prefix = "spring.datasource.primary")
+public XADataSource mysqlXA2() {
+    return DataSourceSpiBuilder.create().build();
+}
 
-	@Bean("primaryDataSource")
-	@ConfigurationProperties(prefix = "spring.datasource.primary")
-	@Primary
-	public DataSource mysql2(@Autowired @Qualifier("primaryXADataSource") XADataSource xaDataSourceInstance) {
-		return DataSourceCciBuilder.create(xaDataSourceInstance).build();
-	}
+@Bean("primaryDataSource")
+@ConfigurationProperties(prefix = "spring.datasource.primary")
+@Primary
+public DataSource mysql2(@Autowired @Qualifier("primaryXADataSource") XADataSource xaDataSourceInstance) {
+    return DataSourceCciBuilder.create(xaDataSourceInstance).build();
+}
 ```
 > 注意：对于每一个数据源，需要配置两个数据源对象：一个XADataSource、一个DataSource。业务系统最终使用的是DataSource，如本例中的primaryDataSource。    
 
